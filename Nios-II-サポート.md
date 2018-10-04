@@ -1,4 +1,4 @@
-TinyThreadsはIntel(Altera) NiosII CPUに対応しています。NiosII SBT (Software Build Tools)に統合することで、新規プロジェクト作成時にBSPの一種として選択できるようになります。
+TinyThreadsはIntel(Altera) Nios II CPUに対応しています。Nios II Software Build Toolsに統合することで、新規プロジェクト作成時にBSPの一種として選択できるようになります。
 
 # 導入方法
 
