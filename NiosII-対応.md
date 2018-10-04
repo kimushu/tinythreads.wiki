@@ -4,9 +4,14 @@ TinyThreadsはIntel(Altera) NiosII CPUに対応しています。NiosII SBT (Sof
 
 + フォルダの置き場を決めて下さい。特定のプロジェクト用フォルダの中ではなく、あなたのホームディレクトリの下など共通の場所を選択することを推奨します。
 + [リリース一覧](https://github.com/kimushu/tinythreads/releases)から必要なバージョンのzipやtarballを取得し、上記のフォルダに展開して下さい。
-  * IP置き場にgitリポジトリをクローンしても構いません。
+  * zipやtarballの代わりに、IP置き場にgitリポジトリを直接クローンしても構いません。
+    * その場合は使用するバージョンのタグをチェックアウトしてください。masterブランチは開発途中の状態が含まれる場合があるため推奨しません。
   * `tinythreads`フォルダの中身だけではなく、フォルダ階層ごと展開してください。
 + Quartusを起動し、「Tools」→「Options...」からオプション設定画面を開き、「IP Catalog Search Locations」を選択します。
 + Global IP search directoryに、上記のフォルダを登録してください。
   * その際、再帰的にIPが検索されるよう、「**/*」をフォルダ名の末尾に追加してください。
   * 例: ![](images/ipcat.png)
++ OKを押してオプション設定画面を閉じ、変更を保存してください。
++ NiosII SBTのEclipseを起動し、「File」→「New」→「Nios II Board Support Package」を選択してください。
++ 次の例のように、BSP TypeにTinyThreadsが追加されていれば導入完了です。
+  * ![](images/bsptype.png)
