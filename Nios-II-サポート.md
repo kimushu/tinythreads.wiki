@@ -31,3 +31,27 @@ BSPプロジェクトの作り直しが必要です。
 + 新規BSPプロジェクトをBSP typeとしてTinyThreadsを選択して作成してください。
 + 古いBSPプロジェクトから、追加のファイルや設定を移行してください。
 + 各アプリケーションプロジェクトのProperies→Nios II Application Propertiesを開き、BSP project locationを新規BSPプロジェクトの場所に変更してください。
+
+# 設定項目
+|グループ|名前|説明|
+|--|--|--|--|
+|Common|tinyth.feature.enable\_cond|条件付き変数関連API(`pthread\_cond\_\*`)を有効にします。|
+|Common|tinyth.feature.enable\_mutex|ミューテックス関連API(`pthread\_mutex\_\*`)を有効にします。|
+|Common|tinyth.feature.enable\_sem|セマフォ関連API(`sem\_\*`)を有効にします。|
+|Common|tinyth.feature.enable\_once|Onceコントロール関連API(`pthread\_once\_\*`)を有効にします。|
+|Common|tinyth.feature.enable\_rwlock|無視されます。現段階ではreader-writerロックは未実装です。|
+|Common|tinyth.feature.enable\_spin|無視されます。現段階ではスピンロックは未実装です。|
+|Common|tinyth.feature.enable\_sleep|スリープ関連API(`sleep`, `usleep`)を有効にします。|
+|Common|tinyth.feature.enable\_profile|タスク切り替え回数カウントを有効にします。(デバッグ向け)|
+|Common|tinyth.feature.enable\_name|スレッド名設定機能を有効にします。(デバッグ向け)|
+|Common|tinyth.scheduling.preemption.enabled|プリエンプションを有効にします。|
+|Common|tinyth.scheduling.preemption.interval|プリエンプションの間隔をミリ秒単位で設定します。|
+|Advanced|tinyth.scheduling.priority.max|優先度の最大値(最も優先度が低い)を指定します。有効な範囲は1～255です。|
+|Advanced|tinyth.scheduling.priority.min|優先度の最小値(最も優先度が高い)を指定します。有効な範囲は1～255です。|
+|Advanced|tinyth.scheduling.priority.default|優先度を明示的に変更しない場合の、デフォルトの優先度を指定します。有効な範囲は1～255です。|
+|Advanced|tinyth.scheduling.policy.default_fifo|デフォルトのスケジューリング方式をFIFOにします。この項目を有効にしない場合、デフォルトのスケジューリング方式はラウンドロビンになります。|
+|Advanced|tinyth.others.min\_stack\_size|デフォルトのスタックの大きさをバイト数で指定します。|
+|Advanced|tinyth.others.thread\_safe\_newlib|スレッドセーフなnewlibへのアクセスを有効にします。この設定を無効にするとRAM使用量を削減できますが、一部のAPIがスレッドセーフではなくなります。スレッドの処理内容が限定的であるなど、安全が担保されている場合のみ無効にしてください。詳しくは制約を参照ください。|
+|Advanced|tinyth.others.use\_shadow\_register\_set|Nios IIのShadow register setを利用した高速なスレッド切り替えを有効にします。|
+
+# 制約
