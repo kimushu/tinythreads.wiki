@@ -1,6 +1,6 @@
 TinyThreadsはIntel(Altera) Nios II CPUに対応しています。Nios II Software Build Toolsに統合することで、新規プロジェクト作成時にBSPの一種として選択できるようになります。
 
-# 導入方法
+# インストール方法
 
 + フォルダの置き場を決めて下さい。特定のプロジェクト用フォルダの中ではなく、あなたのホームディレクトリの下など共通の場所を選択することを推奨します。
 + [リリース一覧](https://github.com/kimushu/tinythreads/releases)から必要なバージョンのzipやtarballを取得し、上記のフォルダに展開して下さい。
@@ -13,5 +13,7 @@ TinyThreadsはIntel(Altera) Nios II CPUに対応しています。Nios II Softwa
   * 例: ![](images/ipcat.png)
 + OKを押してオプション設定画面を閉じ、変更を保存してください。
 + NiosII SBTのEclipseを起動し、「File」→「New」→「Nios II Board Support Package」を選択してください。
-+ 次の例のように、BSP TypeにTinyThreadsが追加されていれば導入完了です。
++ 次の例のように、BSP typeにTinyThreadsが追加されていれば導入完了です。
   * ![](images/bsptype.png)
+
+# プロジェクトへの適用方法
