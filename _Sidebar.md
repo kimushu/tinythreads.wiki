@@ -1,3 +1,3 @@
 * [API List](API-List)
-* [日本語マニュアル](ja)
-* [English manual](en)
+* [Japanese manual (日本語マニュアル)](日本語マニュアル)
+* [English manual](English-manual)
