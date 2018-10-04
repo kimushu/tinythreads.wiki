@@ -6,7 +6,7 @@ MPLAB X IDEのMPLAB Harmony Configuratorに統合させ、サードパーティ�
 + Harmonyのインストール先にある、`third_party`フォルダを開いて下さい。
   * 例えばWindowsなら、`C:\microchip\harmony\v2_06\third_party`などです。
 + [リリース一覧](https://github.com/kimushu/tinythreads/releases)から必要なバージョンのzipやtarballを取得し、上記のフォルダに展開して下さい。
-  * zipやtarballの代わりに、IP置き場にgitリポジトリを直接クローンしても構いません。
+  * zipやtarballの代わりに、`third_party`フォルダ下でgitリポジトリを直接クローンしても構いません。
     * その場合は使用するバージョンのタグをチェックアウトしてください。masterブランチは開発途中の状態が含まれる場合があるため推奨しません。
   * `tinythreads`フォルダの中身だけではなく、フォルダ階層ごと展開してください。
   * フォルダの名前は必ず`tinythreads`にしてください。
