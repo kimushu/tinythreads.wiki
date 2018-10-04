@@ -48,7 +48,7 @@ BSPプロジェクトの作り直しが必要です。
 |Common|tinyth.scheduling.preemption.interval|プリエンプションの間隔をミリ秒単位で設定します。|
 |Advanced|tinyth.scheduling.priority.max|優先度の最大値(最も優先度が低い)を指定します。有効な範囲は1～255です。|
 |Advanced|tinyth.scheduling.priority.min|優先度の最小値(最も優先度が高い)を指定します。有効な範囲は1～255です。|
-|Advanced|tinyth.scheduling.priority.default|優先度を明示的に変更しない場合の、デフォルトの優先度を指定します。有効な範囲は1～255です。|
+|Advanced|tinyth.scheduling.priority.default|優先度を明示的に変更しない場合の、デフォルトの優先度を指定します。有効な範囲は上記のmin～maxです。|
 |Advanced|tinyth.scheduling.policy.default_fifo|デフォルトのスケジューリング方式をFIFOにします。この項目を有効にしない場合、デフォルトのスケジューリング方式はラウンドロビンになります。|
 |Advanced|tinyth.others.min\_stack\_size|デフォルトのスタックの大きさをバイト数で指定します。|
 |Advanced|tinyth.others.thread\_safe\_newlib|スレッドセーフなnewlibへのアクセスを有効にします。この設定を無効にするとRAM使用量を削減できますが、一部のAPIがスレッドセーフではなくなります。スレッドの処理内容が限定的であるなど、安全が担保されている場合のみ無効にしてください。詳しくは制約を参照ください。|
