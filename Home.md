@@ -1,4 +1,4 @@
 Welcome to the TinyThreads wiki!
 
-* [English](en/top)
-* [Japanese / 日本語](ja/top)
+* [English](English manual)
+* [Japanese / 日本語](日本語マニュアル)
