@@ -9,4 +9,4 @@ TinyThreadsはIntel(Altera) NiosII CPUに対応しています。NiosII SBT (Sof
 + Quartusを起動し、「Tools」→「Options...」からオプション設定画面を開き、「IP Catalog Search Locations」を選択します。
 + Global IP search directoryに、上記のフォルダを登録してください。
   * その際、再帰的にIPが検索されるよう、「**/*」をフォルダ名の末尾に追加してください。
-  * 例: ![](wiki/images/ipcat.png)
+  * 例: ![](images/ipcat.png)
