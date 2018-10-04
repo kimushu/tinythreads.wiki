@@ -16,16 +16,16 @@ TinyThreadsはIntel(Altera) Nios II CPUに対応しています。Nios II Softwa
   + 次の例のように、BSP typeにTinyThreadsが追加されていれば導入完了です。
     ![](images/bsptype.png)
 
-# 新規プロジェクトへの適用方法
+# 使い方
+## 新規プロジェクトへの適用方法
 
 + BSPプロジェクトの作成時に、BSP typeから「TinyThreads」を選んで下さい。
 + BSPプロジェクト作成後、必要に応じて、BSP EditorのMainタブにある「tinyth」グループの設定を変更してください。設定項目はCommonとAdvancedの両方にあります。
   ![](images/bspeditor.png)
 
-# 既存プロジェクトへの適用方法
+## 既存プロジェクトへの適用方法
 
-残念ながらNios II開発環境では既に作成したBSPプロジェクトのOSを変更に対応していません。
-BSPプロジェクトの作り直しが必要です。
+残念ながら、Nios II開発環境は作成済みのBSPプロジェクトのOS変更に対応していません。BSPプロジェクトの作り直しが必要です。
 
 + 必要に応じて、古いBSPプロジェクトの名前を変更してください。
 + 新規BSPプロジェクトをBSP typeとしてTinyThreadsを選択して作成してください。
