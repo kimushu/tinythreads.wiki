@@ -35,10 +35,10 @@ BSPプロジェクトの作り直しが必要です。
 # 設定項目
 |グループ|名前|説明|
 |--|--|--|
-|Common|tinyth.feature.enable\_cond|条件付き変数関連API(`pthread\_cond\_\*`)を有効にします。|
-|Common|tinyth.feature.enable\_mutex|ミューテックス関連API(`pthread\_mutex\_\*`)を有効にします。|
-|Common|tinyth.feature.enable\_sem|セマフォ関連API(`sem\_\*`)を有効にします。|
-|Common|tinyth.feature.enable\_once|Onceコントロール関連API(`pthread\_once\_\*`)を有効にします。|
+|Common|tinyth.feature.enable\_cond|条件付き変数関連API(`pthread_cond_*`)を有効にします。|
+|Common|tinyth.feature.enable\_mutex|ミューテックス関連API(`pthread_mutex_*`)を有効にします。|
+|Common|tinyth.feature.enable\_sem|セマフォ関連API(`sem_*`)を有効にします。|
+|Common|tinyth.feature.enable\_once|Onceコントロール関連API(`pthread_once_*`)を有効にします。|
 |Common|tinyth.feature.enable\_rwlock|無視されます。現段階ではreader-writerロックは未実装です。|
 |Common|tinyth.feature.enable\_spin|無視されます。現段階ではスピンロックは未実装です。|
 |Common|tinyth.feature.enable\_sleep|スリープ関連API(`sleep`, `usleep`)を有効にします。|
