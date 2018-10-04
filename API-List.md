@@ -80,6 +80,13 @@ Most features are provided in &lt;pthread.h&gt; header file.
 | Function  | sleep()             | POSIX.1-2001  | &lt;unistd.h&gt; |
 | Function  | usleep()            | POSIX.1-2001  | &lt;unistd.h&gt; |
 
+## Non POSIX standard features
+
+| Interface | Name                 | Conforming to | Remarks     |
+|:----------|:---------------------|:--------------|:------------|
+| Function  | pthread_getname_np() | Nonstandard GNU extension | |
+| Function  | pthread_setname_np() | Nonstandard GNU extension | |
+
 # Dropped features
 
 The features below are dropped because they are not useful in "tiny" multi-threading environment.
