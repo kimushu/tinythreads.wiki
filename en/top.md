@@ -1,3 +1,3 @@
-# TinyThreads manual top page
+# TinyThreads wiki (English)
 
 Under construction, sorry...

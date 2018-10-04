@@ -1,11 +1,11 @@
-# TinyThreads 日本語Wiki
+# TinyThreads Wiki (日本語)
 
 TinyThreadsは32-bitアーキテクチャの組み込みマイコン向けに作られた、POSIXスレッド準拠APIを持つマルチスレッド環境構築ライブラリです。
 ROM/RAMともに限られた環境下で簡単にマルチスレッドを構築できます。
 
 * メリット
   * POSIXスレッドAPI準拠のため、新たにAPIを学習する必要がない。
-  * 各CPUの開発環境に統合して扱えるように作られている。
+  * 各CPUの開発環境に統合して扱えるように作られているので、プロジェクトへの適用が容易。
   * フットプリントが小さい。
 * デメリット
   * 他の組み込み向けRTOSに比べて同期オブジェクトの種類や機能が少ない。
@@ -16,8 +16,8 @@ ROM/RAMともに限られた環境下で簡単にマルチスレッドを構築�
 
 現在、以下のCPUに対応しています。それぞれのリンクは使い方にジャンプします。
 
-* [Intel(Altera) NiosII](jp-nios2)
-* [Microchip PIC32シリーズ (PIC32MX, PIC32MZ)](jp-pic32)
+* [Intel(Altera) NiosII](jp/nios2)
+* [Microchip PIC32シリーズ (PIC32MX, PIC32MZ)](jp/pic32)
 
 ## 対応している機能
 
