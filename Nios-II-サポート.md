@@ -55,3 +55,17 @@ TinyThreadsはIntel(Altera) Nios II CPUに対応しています。Nios II Softwa
 |Advanced|tinyth.others.use\_shadow\_register\_set|Nios IIのShadow register setを利用した高速なスレッド切り替えを有効にします。|
 
 # 制約
+* ISRでのAPI利用に関して
+  * TinyThreadsが提供するAPIのうち、ISR(割り込みハンドラ)内で使用が許可されているのは`sem_post()`のみです。
+  * 他の関数をISR内で使用した場合、動作は未定義です。
+* スレッドセーフ設定に関して
+  * `tinyth.others.thread_safe_newlib`を無効にした場合、newlibの`_impure_ptr`がスレッド毎に管理されません。そのため、newlibの関数を複数のスレッドから同時に呼び出した場合に、(たとえその関数がスレッドセーフだとマニュアルに書かれていても)予期しない動作をする可能性があります。
+  * BSP EditorでSmall C libraryを有効にした場合、newlib準拠ではないため`tinyth.others.thread_safe_newlib`は無効にしなければなりません。
+    * この際、TinyThreads内部で呼び出される`malloc()`と`free()`は、`__malloc_lock()`/`__malloc_unlock()`により排他制御が行われるため安全です。
+    * 他のlibc関数に関してはユーザー側で適切な排他処理を行って下さい。
+* Shadow register set利用時特有の制約
+  * 同時に存在できるスレッドはShadow register setの個数が最大となります。これにはmain()関数が実行されるデフォルトスレッドと、動作すべきスレッドが無い場合に時間を消費するアイドルスレッドも含まれます。
+    * 例えば、Shadow register setが`7`個の場合、`pthread_create()`で同時に生成できるスレッドは`7-2=5`個が最大です。
+    * 同時生成スレッド数の上限に達した場合、`pthread_create()`は`EAGAIN`を返して失敗します。
+  * 乗除算命令のエミュレーション(Instruction emulation)は利用できません。(BSP EditorでInstruction emulationを有効にすると、TinyThreadsはコンパイルエラーを発生させます)
+  * 
