@@ -27,7 +27,7 @@ MPLAB X IDEのMPLAB Harmony Configuratorに統合させ、サードパーティ�
   source  "$HARMONY_VERSION_PATH/third_party/tinythreads/config/tinythreads.hconfig"
   ```
 + MPLAB IDE X でPIC32がターゲットのプロジェクトを開き、Harmony Configuratorを起動してください。
-+ 以下のように、「Third Party Libraries」内に「Use TinyThreads?」の項目が表示されていればインストール完了です。
++ 以下のように、「Third Party Libraries」内に「Use TinyThreads?」の項目が表示されていればインストール完了です。<br>
   ![](images/tth_in_harmony.png)
 
 # 使い方
