@@ -22,7 +22,7 @@ MPLAB X IDEのMPLAB Harmony Configuratorに統合させ、サードパーティ�
                       +-- TINYTH/
                       +--   : (省略)
   ```
-+ `third_party/config/third_party.hconfig` をテキストエディタで開き、次の一行を`menu`～`endmenu`の間に挿入してください。
++ `third_party/config/third_party.hconfig` をテキストエディタで開き、次の一行を`menu`～`endmenu`の間に挿入し、保存してください。
   ```
   source  "$HARMONY_VERSION_PATH/third_party/tinythreads/config/tinythreads.hconfig"
   ```
