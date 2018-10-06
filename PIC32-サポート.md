@@ -1,4 +1,4 @@
-TinyThreadsはMIPS32(ISA r2以上)を採用したPIC32シリーズCPUに対応しています。
+TinyThreadsはMIPS32(r2以上)を採用したPIC32シリーズCPUに対応しています。
 MPLAB X IDEのMPLAB Harmony Configuratorに統合させ、サードパーティーのライブラリとして選択できるようになります。
 
 # インストール方法
@@ -90,6 +90,9 @@ FPU/DSP関連レジスタは大きいため、切り替え(待避・復帰操作
 本機能はFPU/DSP使用時にわざと例外を発生させ、それをTinyThreads側で捕捉することで実現しています。ユーザー側プログラムでは特別な操作は必要ありません。
 
 # 制約
+* ISRでのAPI利用に関して
+    * TinyThreadsが提供するAPIのうち、ISR(割り込みハンドラ)内で使用が許可されているのは`sem_post()`のみです。
+    * 他の関数をISR内で使用した場合、動作は未定義です。
 * libcの種類としてはnewlibのみに対応します。デフォルトのlibcやLegacy libcには対応していません。
     * コンパイルオプションから-legacy-libcは外し、-newlib-libcを追加してください。
 * XC32プロジェクトではデフォルトでヒープが設定されませんが、TinyThreadsはmalloc/freeを使用するためヒープが必要です。
