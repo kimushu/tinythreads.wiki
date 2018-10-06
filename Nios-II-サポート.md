@@ -65,7 +65,6 @@ TinyThreadsはIntel(Altera) Nios II CPUに対応しています。Nios II Softwa
     * 他のlibc関数に関してはユーザー側で適切な排他処理を行って下さい。
 * Shadow register set利用時特有の制約
   * 同時に存在できるスレッドはShadow register setの個数が最大となります。これにはmain()関数が実行されるデフォルトスレッドと、動作すべきスレッドが無い場合に時間を消費するアイドルスレッドも含まれます。
-    * 例えば、Shadow register setが`7`個の場合、`pthread_create()`で同時に生成できるスレッドは`7-2=5`個が最大です。
-    * 同時生成スレッド数の上限に達した場合、`pthread_create()`は`EAGAIN`を返して失敗します。
+    * 例えば、Shadow register setが7個の場合、`pthread_create()`で同時に生成できるスレッドはそこから2を引いた5個が最大です。
+    * 同時生成スレッド数の上限を越えてスレッドを生成しようとすると、`pthread_create()`は`EAGAIN`を返して失敗します。
   * 乗除算命令のエミュレーション(Instruction emulation)は利用できません。(BSP EditorでInstruction emulationを有効にすると、TinyThreadsはコンパイルエラーを発生させます)
-  * 
