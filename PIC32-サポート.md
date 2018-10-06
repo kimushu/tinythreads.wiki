@@ -26,12 +26,18 @@ MPLAB X IDEのMPLAB Harmony Configuratorに統合させ、サードパーティ�
   ```
   source  "$HARMONY_VERSION_PATH/third_party/tinythreads/config/tinythreads.hconfig"
   ```
-+ MPLAB IDE X でPIC32がターゲットのプロジェクトを開き、Harmony Configuratorを起動してください。
++ MPLAB IDE X で32-bit MPLAB Harmony Projectから生成されたプロジェクトを開き、Harmony Configuratorを起動してください。
+  * まだプロジェクトが無い場合は、「使い方」の最初の手順で先にプロジェクトを作成してください。
 + 以下のように、「Third Party Libraries」内に「Use TinyThreads?」の項目が表示されていればインストール完了です。<br>
   ![](images/tth_in_harmony.png)
 
 # 使い方
-Under construction...
++ MPLAB IDE X で「File」→「New Projects...」から「32-bit MPLAB Harmony Project」を選択し、「Next」で進んでください。
++ プロジェクトの生成場所やデバイスの種類は任意です。適切に設定をして「Finish」でプロジェクトを作成してください。
++ プロジェクト作成直後にHarmony Configuratorが起動しますので、「Third Party Libraries」→「Use TinyThreads?」にチェックを入れてください。すぐ下にTinyThreadsの詳細設定を行う項目「TinyThreads Configuration」が追加されます。
++ 「TinyThreads Configuration」内の設定を設定してください。
++ 「Device & Project Configuration」→「Project Configuration」→「XC32 (Global Option)」→「xc32-ld
++ Generate Codeボタンを用いてコードを生成してください。
 
 # 設定項目
 Under construction...
