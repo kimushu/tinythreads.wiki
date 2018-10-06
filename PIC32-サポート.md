@@ -46,7 +46,41 @@ MPLAB X IDEのMPLAB Harmony Configuratorに統合させ、サードパーティ�
   ![](images/xc32ld_config.png)
 
 # 設定項目
-Under construction...
+以下に設定項目一覧を示します。なお、プロジェクトで選択しているデバイスが対応していない機能や、オプションの組み合わせにより不要となった設定項目は表示されません。
+
+|グループ|名前|説明|
+|--|--|--|
+|Features|Enable pthread\_cond\*() APIs|条件付き変数関連API(`pthread_cond_*`)を有効にします。|
+|Features|Enable pthread\_mutex\*() APIs|ミューテックス関連API(`pthread_mutex_*`)を有効にします。|
+|Features|Enable sem\_\*() APIs|セマフォ関連API(`sem_*`)を有効にします。|
+|Features|Enable pthread\_once\*() APIs|Onceコントロール関連API(`pthread_once_*`)を有効にします。|
+|Features|Enable pthread\_rwlock\*() APIs|無視されます。現段階ではreader-writerロックは未実装です。|
+|Features|Enable pthread\_spin\*()|無視されます。現段階ではスピンロックは未実装です。|
+|Features|Enable sleep() and usleep() APIs|スリープ関連API(`sleep`, `usleep`)を有効にします。|
+|Features|Enable internal profiling (Switch counter)|タスク切り替え回数カウントを有効にします。(デバッグ向け)|
+|Features|Enable thread name for debugging|スレッド名設定機能を有効にします。(デバッグ向け)|
+|Scheduling|Enable preemption based on system tick|プリエンプションを有効にします。|
+|Scheduling|Interval of preemption (in milliseconds)|プリエンプションの間隔をミリ秒単位で設定します。|
+|Timer|Timer Type|プリエンプションやスリープ関数制御に用いるタイマーの種類を指定します。|
+|Timer|Timer Module ID|使用するタイマーの番号を指定します。|
+|Timer|Timer Priority|タイマー割り込みの優先度を指定します。|
+|Timer|Timer Sub-priority|タイマー割り込みの副優先度を指定します。|
+|Timer|CPU Clock Speed (Hz)|CPUの動作クロックが表示されます。ユーザーによる設定項目ではありません。|
+|Timer|Peripheral Clock Speed (Hz)|タイマーの動作クロックが表示されます。ユーザーによる設定項目ではありません。|
+|Timer|Timer Resolution (in microseconds)|タイマーの分解能をマイクロ秒単位で設定します。プリエンプションやスリープ関数の待ち時間はこの値の倍数に切り上げられます。|
+|Advanced|Maximum priority value|優先度の最大値(最も優先度が低い)を指定します。有効な範囲は1～255です。|
+|Advanced|Minimum priority value|優先度の最小値(最も優先度が高い)を指定します。有効な範囲は1～255です。|
+|Advanced|Default priority value|優先度を明示的に変更しない場合の、デフォルトの優先度を指定します。有効な範囲は上記のmin～maxです。|
+|Advanced|Default scheduling policy|デフォルトのスケジューリング方式を選択します。|
+|Advanced|Minimum stack size for threads|デフォルトのスタックの大きさをバイト数で指定します。|
+|Advanced|Require thread safe C library|スレッドセーフなnewlibへのアクセスを有効にします。この設定を無効にするとRAM使用量を削減できますが、一部のAPIがスレッドセーフではなくなります。スレッドの処理内容が限定的であるなど、安全が担保されている場合のみ無効にしてください。詳しくは制約を参照ください。|
+|Advanced|Enable assertion check|TinyThreads内部でのアサーションチェックを追加します。|
+|Advanced|Issue WAIT instruction in idle thread|有効にすると、アイドルスレッドでWAIT命令を発行します。|
+|Advanced|Use shadow register set to store context|Shadow register setを利用した高速なスレッド切り替えを有効にします。|
+|Advanced|Enabled delayed switch for FPU registers|FPU関連レジスタの遅延切り替えを有効にします。|
+|Advanced|Disallow FPU usage in ISR|ISR内でのFPU関連命令の使用を禁止します。|
+|Advanced|Enabled delayed switch for DSP registers|DSP関連レジスタの遅延切り替えを有効にします。|
+|Advanced|Disallow DSP usage in ISR|ISR内でのDSP関連命令の使用を禁止します。|
 
 # 制約
 * libcの種類としてはnewlibのみに対応します。デフォルトのlibcやLegacy libcには対応していません。
