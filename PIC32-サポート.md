@@ -37,8 +37,8 @@ MPLAB X IDEのMPLAB Harmony Configuratorに統合させ、サードパーティ�
 1. 「TinyThreads Configuration」内の設定を設定してください。
     ![](images/harmony_config.png)
 1. 「Device & Project Configuration」→「Project Configuration」→「XC32 (Global Option)」→「xc32-ld」→「General」を開き、「Heap Size (bytes)」にヒープの容量を設定してください。TinyThreadsはmalloc/freeを使用するため、十分なヒープ容量が必要です。
-    * ヒープを最大限に確保する場合、`ヒープ容量 = デバイスのRAMサイズ - (Data Memoryの使用量 + メインスレッドのスタック確保サイズ)` で決定してください。Data Memoryの使用量はプロジェクトのコンパイルを行うとNavigatorウィンドウに表示されます。
-    * 初回の設定値に見当がつかない場合、一旦ヒープ容量を初期値のまま後のステップに進み、コンパイルしてData Memoryの使用量を確認してから、再度Harmony Configuratorで設定し直して下さい。
+    * ヒープを最大限に確保する場合、`ヒープ容量 = デバイスのRAMサイズ - (Data Memoryの使用量 + メインスレッドのスタック確保サイズ)` で決定してください。Data Memoryの使用量はプロジェクトのコンパイルを行うとDashboardウィンドウに表示されます。
+    * 初回の設定値に見当がつかない場合、一旦ヒープ容量を初期値のまま後ろのステップを進めてください。コンパイルしてData Memoryの使用量を確認してから、再度Harmony Configuratorで設定し直して下さい。
 1. Generate Codeボタンを用いてコードを生成してください。
 1. プロジェクトのプロパティを開き、「XC32 (Global Options)」の「Additional Options」に`-newlib-libc`と設定してください。(もし「Use Legacy libc」にチェックがされている場合は、チェックを外してください。)
     * プロジェクトのプロパティは、左側プロジェクト内容一覧のプロジェクト名を右クリックし「Properties」を選択すると開きます。
