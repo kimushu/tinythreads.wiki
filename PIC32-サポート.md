@@ -36,12 +36,12 @@ MPLAB X IDEのMPLAB Harmony Configuratorに統合させ、サードパーティ�
 1. プロジェクト作成直後にHarmony Configuratorが起動しますので、「Third Party Libraries」→「Use TinyThreads?」にチェックを入れてください。すぐ下にTinyThreadsの詳細設定を行う項目「TinyThreads Configuration」が追加されます。
 1. 「TinyThreads Configuration」内の設定を設定してください。
     ![](images/harmony_config.png)
-1. 「Device & Project Configuration」→「Project Configuration」→「XC32 (Global Option)」→「xc32-ld」→「General」を開き、「Heap Size (bytes)」にヒープの容量を設定してください。TinyThreadsはmalloc/freeを使用するため、ヒープが必要です。
+1. 「Device & Project Configuration」→「Project Configuration」→「XC32 (Global Option)」→「xc32-ld」→「General」を開き、「Heap Size (bytes)」にヒープの容量を設定してください。TinyThreadsはmalloc/freeを使用するため、十分なヒープ容量が必要です。
     * ヒープを最大限に確保する場合、`ヒープ容量 = デバイスのRAMサイズ - (Data Memoryの使用量 + メインスレッドのスタック確保サイズ)` で決定してください。Data Memoryの使用量はプロジェクトのコンパイルを行うとNavigatorウィンドウに表示されます。
-    * 初回の設定値に見当がつかない場合、一旦ヒープ容量を0のまま後のステップに進み、コンパイルしてData Memoryの使用量を確認してから、再度Harmony Configuratorで設定し直しても問題ありません。ヒープ容量が0でもコンパイルは可能です。
+    * 初回の設定値に見当がつかない場合、一旦ヒープ容量を初期値のまま後のステップに進み、コンパイルしてData Memoryの使用量を確認してから、再度Harmony Configuratorで設定し直して下さい。
 1. Generate Codeボタンを用いてコードを生成してください。
 1. プロジェクトのプロパティを開き、「XC32 (Global Options)」の「Additional Options」に`-newlib-libc`と設定してください。(もし「Use Legacy libc」にチェックがされている場合は、チェックを外してください。)
-    * プロパティは、左側プロジェクト内容一覧のプロジェクト名を右クリックし「Properties」を選択すると開きます。
+    * プロジェクトのプロパティは、左側プロジェクト内容一覧のプロジェクト名を右クリックし「Properties」を選択すると開きます。
     ![](images/xc32ld_config.png)
 
 # 設定項目
@@ -83,9 +83,9 @@ MPLAB X IDEのMPLAB Harmony Configuratorに統合させ、サードパーティ�
 
 # FPU/DSPの遅延切り替えについて
 
-TinyThreadsはFPU/DSPコンテキストの遅延切り替えに対応しています。遅延切り替えとは、スレッドの切り替えやISR実行時にはFPU/DSPレジスタの待避・復帰を行わず、実際にFPU命令やDSP命令を用いてレジスタにアクセスを行った際に初めて切り替えを行うものです。
+TinyThreadsはFPU/DSPコンテキストの遅延切り替えに対応しています。遅延切り替えとは、スレッドの切り替えやISR実行時にはFPU/DSPレジスタの待避・復帰を行わず、実際にFPU命令やDSP命令を用いてレジスタにアクセスを行った際に初めて切り替えを行う仕組みです。
 
-FPU/DSP関連レジスタは大きいため、切り替え(待避・復帰操作)に時間がかかります。そのため、必要になった場合のみ切り替えを行うことで、スレッド切り替えやISRの出入りにかかる時間を削減します。アプリケーション内でFPU/DSPを用いるスレッドが少数の場合に特に効果を発揮します。
+FPU/DSP関連レジスタはサイズが大きいため、切り替え(待避・復帰操作)に時間がかかります。そのため、必要になった場合のみ切り替えを行うことで、スレッド切り替えやISRの出入りにかかる時間を削減します。アプリケーション内でFPU/DSPを用いるスレッドが少数の場合に特に効果を発揮します。
 
 本機能はFPU/DSP使用時にわざと例外を発生させ、それをTinyThreads側で捕捉することで実現しています。ユーザー側プログラムでは特別な操作は必要ありません。
 
@@ -95,7 +95,7 @@ FPU/DSP関連レジスタは大きいため、切り替え(待避・復帰操作
     * 他の関数をISR内で使用した場合、動作は未定義です。
 * libcの種類としてはnewlibのみに対応します。デフォルトのlibcやLegacy libcには対応していません。
     * コンパイルオプションから-legacy-libcは外し、-newlib-libcを追加してください。
-* XC32プロジェクトではデフォルトでヒープが設定されませんが、TinyThreadsはmalloc/freeを使用するためヒープが必要です。
+* XC32プロジェクトではデフォルトでヒープがごく少量(2KB)しか設定されませんが、TinyThreadsはmalloc/freeですべてのメモリを確保するため、もっと多くのヒープ領域が必要です。
     * Harmony ConfiguratorのXC32 (Global Options)からヒープサイズを設定してください。
     * プロジェクトのプロパティのxc32-ldから設定すると、Harmony Configuratorでコード生成する度に上書きされてしまうためご注意ください。
 * v1.3時点では、ISA(Instruction Set Architecture) ModeはMIPS32のみ対応です。microMIPSには対応していません。
