@@ -1,4 +1,4 @@
-TinyThreadsはMIPS32(r2以上)を採用したPIC32シリーズCPUに対応しています。
+TinyThreadsはMIPS32(ISA r2以上)を採用したPIC32シリーズCPUに対応しています。
 MPLAB X IDEのMPLAB Harmony Configuratorに統合させ、サードパーティーのライブラリとして選択できるようになります。
 
 # インストール方法
@@ -54,8 +54,9 @@ Under construction...
 * XC32プロジェクトではデフォルトでヒープが設定されませんが、TinyThreadsはmalloc/freeを使用するためヒープが必要です。
   * Harmony ConfiguratorのXC32 (Global Options)からヒープサイズを設定してください。
   * プロジェクトのプロパティのxc32-ldから設定すると、Harmony Configuratorでコード生成する度に上書きされてしまうためご注意ください。
-* v1.3時点では、ISA(Instruction Set Architecture)はMIPS32のみ対応です。microMIPSには対応していません。
-* 同時に存在できるスレッドはShadow register setの個数が最大となります。これにはmain()関数が実行されるデフォルトスレッドと、動作すべきスレッドが無い場合に時間を消費するアイドルスレッドも含まれます。
-  * 例えば、Shadow register setが7個の場合、`pthread_create()`で同時に生成できるスレッドは7-2=5個が最大です。
-  * この制約のため、GPRセットを2個(つまりShadow registerは1個)しか持っていないPIC32MMシリーズなどでは、この機能を利用できません。
-  * 同時生成スレッド数の上限に達した場合、`pthread_create()`は`EAGAIN`を返して失敗します。
+* v1.3時点では、ISA(Instruction Set Architecture) ModeはMIPS32のみ対応です。microMIPSには対応していません。
+* Shadow register set利用時特有の制約
+  * 同時に存在できるスレッドはShadow register setの個数が最大となります。これにはmain()関数が実行されるデフォルトスレッドと、動作すべきスレッドが無い場合に時間を消費するアイドルスレッドも含まれます。
+    * 例えば、Shadow register setが7個の場合、`pthread_create()`で同時に生成できるスレッドはそこから2を引いた5個が最大です。
+    * この制約のため、GPRセットを2個(つまりShadow registerは1個)しか持っていないPIC32MMシリーズなどでは、この機能を利用できません。
+    * 同時生成スレッド数の上限を越えてスレッドを生成しようとすると、`pthread_create()`は`EAGAIN`を返して失敗します。
