@@ -65,7 +65,7 @@ Most features are provided in &lt;pthread.h&gt; header file.
 | Function  | pthread\_cond\_signal()    | POSIX.1-2001  | |
 | Function  | pthread\_cond\_wait()      | POSIX.1-2001  | |
 
-### Once control
+## Once control
 
 | Interface | Name                | Conforming to | Remarks     |
 |:----------|:--------------------|:--------------|:------------|
