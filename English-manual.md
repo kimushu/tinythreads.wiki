@@ -18,7 +18,8 @@ TinyThreads is distributed under [the MIT License](https://github.com/kimushu/ti
 Currently, following processors are supported.
 
 * [Intel(Altera) Nios II](Nios-II-Support)
-* [Microchip PIC32 series (PIC32MX, PIC32MZ)](PIC32-Support)
+* [Xilinx Zynq-7000 (Cortex-A9)](Zynq-Support)
+* ~~[Microchip PIC32 series (PIC32MX, PIC32MZ)](PIC32-Support)~~ (discontinued)
 
 ## Supported features
 
