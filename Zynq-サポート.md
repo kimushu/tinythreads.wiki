@@ -1,0 +1,49 @@
+TinyThreadsはXilinx Zynq-7000シリーズに搭載されているARM Cortex-A9に対応しています。Xilinx SDKに統合することで、新規プロジェクト作成時にBSPの一種として選択できるようになります。
+
+* v1.5時点ではVivado 2018.3で動作確認しています。
+
+# インストール方法
+
+1. Xilinx SDKのインストール先を確認してください。Windowsならば`C:\Xilinx\SDK\2018.3`などです。
+1. [リリース一覧](https://github.com/kimushu/tinythreads/releases)から必要なバージョンのtarball(tinythreads-zynq-xxx.tar.gz)を取得し、`<SDKインストール先>/data/embeddedsw/ThirdParty/bsp/tinythreads_vX_Y`に展開してください。
+    * `vX_Y`の部分は`v1_5`など、ダウンロードしたtarballのバージョンに合わせて下さい。(なお、ピリオドはアンダースコアに置換してください)
+1. Xilinx SDKがすでに起動している場合は、一度閉じてください。
+
+# 使い方
+## 新規プロジェクトへの適用方法
+
+1. Application ProjectまたはBoard Support Packageプロジェクトの作成時に、OS platformの一覧から「tinythreads」を選んで下さい。
+1. プロジェクト作成後、必要に応じて、BSP Settingsのtinythreadsグループにある設定を変更してください。
+
+# 設定項目
+|グループ|名前|説明|
+|--|--|--|
+|features|enable\_cond|条件付き変数関連API(`pthread_cond_*`)を有効にします。|
+|features|enable\_mutex|ミューテックス関連API(`pthread_mutex_*`)を有効にします。|
+|features|enable\_sem|セマフォ関連API(`sem_*`)を有効にします。|
+|features|enable\_once|Onceコントロール関連API(`pthread_once_*`)を有効にします。|
+|features|enable\_rwlock|無視されます。現段階ではreader-writerロックは未実装です。|
+|features|enable\_spin|無視されます。現段階ではスピンロックは未実装です。|
+|features|enable\_sleep|スリープ関連API(`sleep`, `usleep`)を有効にします。|
+|features|enable\_profile|タスク切り替え回数カウントを有効にします。(デバッグ向け)|
+|features|enable\_name|スレッド名設定機能を有効にします。(デバッグ向け)|
+|others|min\_stack\_size|デフォルトのスタックの大きさをバイト数で指定します。|
+|others|strict\_check|アサーションを追加し、異常動作時の検出箇所を増やします。|
+|others|thread\_safe\_newlib|スレッドセーフなnewlibへのアクセスを有効にします。この設定を無効にするとRAM使用量を削減できますが、一部のAPIがスレッドセーフではなくなります。スレッドの処理内容が限定的であるなど、安全が担保されている場合のみ無効にしてください。詳しくは制約を参照ください。|
+|scheduling|preemption\_enabled|プリエンプションを有効にします。|
+|scheduling|preemption\_interval|プリエンプションの間隔をミリ秒単位で設定します。|
+|scheduling|priority\_max|優先度の最大値(最も優先度が低い)を指定します。有効な範囲は1～255です。|
+|scheduling|priority\_min|優先度の最小値(最も優先度が高い)を指定します。有効な範囲は1～255です。|
+|scheduling|priority\_default|優先度を明示的に変更しない場合の、デフォルトの優先度を指定します。有効な範囲は上記のmin～maxです。|
+|scheduling|policy\_default_fifo|デフォルトのスケジューリング方式をFIFOにします。この項目を有効にしない場合、デフォルトのスケジューリング方式はラウンドロビンになります。|
+
+# 制約
+* ISRでのAPI利用に関して
+    * TinyThreadsが提供するAPIのうち、ISR(IRQハンドラ)内で使用が許可されているのは`sem_post()`のみです。
+    * 他の関数をISR内で使用した場合、動作は未定義です。
+* スレッドセーフ設定に関して
+    * `tinyth.others.thread_safe_newlib`を無効にした場合、newlibの`_impure_ptr`がスレッド毎に管理されません。そのため、newlibの関数を複数のスレッドから同時に呼び出した場合に、(たとえその関数がスレッドセーフだとマニュアルに書かれていても)予期しない動作をする可能性があります。
+* ISRでのVFP利用に関して
+    * すべてのVFP関連レジスタを待避＆復帰しない限り、ISR内ではVFPを利用できません。
+* スレッドでのVFP利用に関して
+    * TODO
