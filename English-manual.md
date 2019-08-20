@@ -45,11 +45,11 @@ See [API List](API-List) for details.
 * Barrier (`pthread_barrier_*`)
 * Spin lock (`pthread_spin_*`)
 * Reader-writer lock (`pthread_rwlock_*`)
+* TLS (Thread Local Storage) (`pthread_key_*` etc.)
 
 ## Dropped features
 
 The following functions are not supported. They are judged unnecessary under the embedded environment, and there is no plan to support in the feature.
 
-* TLS (Thread Local Storage) (`pthread_key_*` etc.)
 * Canceling (`pthread_cancel` etc.)
 * Signal functions (`pthread_sig*`)
