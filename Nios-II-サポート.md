@@ -3,8 +3,7 @@ TinyThreadsはIntel(Altera) Nios II CPUに対応しています。Nios II Softwa
 # インストール方法
 
 1. インストール先の場所(IP置き場)を決めて下さい。特定のプロジェクト用フォルダの中ではなく、あなたのホームディレクトリの下など共通の場所を選択することを推奨します。
-1. [リリース一覧](https://github.com/kimushu/tinythreads/releases)から必要なバージョンのtarball(tinythreads-nios2-xxx.tar.gz)を取得し、上記のフォルダに展開して下さい。
-    * `tinythreads`などの名称のフォルダを作成し、その中に展開してください。(他のIPとファイルを混ぜないでください)
+1. [リリース一覧](https://github.com/kimushu/tinythreads/releases)から必要なバージョンのzipまたはtarball(tinythreads-nios2-xxx.{zip,tar.gz})を取得し、上記のフォルダに展開して下さい。
 1. Quartusを起動し、「Tools」→「Options...」からオプション設定画面を開き、「IP Catalog Search Locations」を選択します。
 1. Global IP search directoryに、上記のフォルダを登録してください。
     * その際、再帰的にIPが検索されるよう、「**/*」をフォルダ名の末尾に追加してください。
