@@ -5,9 +5,8 @@ TinyThreadsはXilinx Zynq-7000シリーズに搭載されているARM Cortex-A9�
 # インストール方法
 
 1. Xilinx SDKのインストール先を確認してください。Windowsならば`C:\Xilinx\SDK\2018.3`などです。
-1. [リリース一覧](https://github.com/kimushu/tinythreads/releases)から必要なバージョンのtarball(tinythreads-zynq-xxx.tar.gz)を取得し、`<SDKインストール先>/data/embeddedsw/ThirdParty/bsp/tinythreads_vX_Y`に展開してください。
-    * `vX_Y`の部分は`v1_5`など、ダウンロードしたtarballのバージョンに合わせて下さい。(なお、ピリオドはアンダースコアに置換してください)
-1. Xilinx SDKがすでに起動している場合は、一度閉じてください。
+1. [リリース一覧](https://github.com/kimushu/tinythreads/releases)から必要なバージョンのzipまたはtarball(tinythreads-zynq-xxx.{zip,tar.gz})を取得し、`<SDKインストール先>/data/embeddedsw/ThirdParty/bsp/`に展開してください。
+1. Xilinx SDKがすでに起動している場合は、一度終了して起動しなおしてください。
 
 # 使い方
 ## 新規プロジェクトへの適用方法
