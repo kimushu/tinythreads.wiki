@@ -1,5 +1,5 @@
 * [API List](API-List)
 * [Japanese / 日本語マニュアル](日本語マニュアル)
   * [Intel(Altera) Nios II](Nios-II-サポート)
-  * [Microchip PIC32 (MIPS32)](PIC32-サポート)
+  * [Xilinx Zynq-7000 (ARM Cortex-A9)](Zynq-サポート)
 * [English manual](English-manual)
