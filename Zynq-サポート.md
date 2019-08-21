@@ -36,6 +36,8 @@ TinyThreadsはXilinx Zynq-7000シリーズに搭載されているARM Cortex-A9�
 |scheduling|priority\_default|優先度を明示的に変更しない場合の、デフォルトの優先度を指定します。有効な範囲は上記のmin～maxです。|
 |scheduling|policy\_default_fifo|デフォルトのスケジューリング方式をFIFOにします。この項目を有効にしない場合、デフォルトのスケジューリング方式はラウンドロビンになります。|
 
+!images/zynq_bspsetting.png!
+
 # 制約
 * ISRでのAPI利用に関して
     * TinyThreadsが提供するAPIのうち、ISR(IRQハンドラ)内で使用が許可されているのは`sem_post()`のみです。
