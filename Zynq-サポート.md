@@ -43,6 +43,19 @@ TinyThreadsはXilinx Zynq-7000シリーズに搭載されているARM Cortex-A9�
 * ISRでのAPI利用に関して
     * TinyThreadsが提供するAPIのうち、ISR(IRQハンドラ)内で使用が許可されているのは`sem_post()`のみです。
     * 他の関数をISR内で使用した場合、動作は未定義です。
+* アプリケーションでの割り込みの利用に関して
+    * TinyThreadsはチック割り込み生成のため、内部でXScuGicのインスタンスを保持しています。アプリケーション側で割り込み設定の実装を行う場合、`tth_get_xscugic_instance()`関数の戻り値で得られるXScuGicのポインタを用いて設定を行ってください。
+        ```c
+        // 例
+        #include "bspconfig.h"  /* For tth_get_xscugic_instance */
+        #include "xscugic.h"    /* For XScuGic_xxx APIs */
+        
+        void setup_interrupts()
+        {
+            XScuGic *InstancePtr = (XScuGic *)tth_get_xscugic_instance();
+            XScuGic_Connect(InstancePtr, ...); 
+        }
+        ```
 * スレッドセーフ設定に関して
     * `tinyth.others.thread_safe_newlib`を無効にした場合、newlibの`_impure_ptr`がスレッド毎に管理されません。そのため、newlibの関数を複数のスレッドから同時に呼び出した場合に、(たとえその関数がスレッドセーフだとマニュアルに書かれていても)予期しない動作をする可能性があります。
 * ISRでのVFP利用に関して
