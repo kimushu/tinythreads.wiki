@@ -40,6 +40,8 @@ TinyThreadsはXilinx Zynq-7000シリーズに搭載されているARM Cortex-A9�
 ![](images/zynq_bspsetting.png)
 
 # 制約
+* インストラクションモードについて
+    * ARMエンコーディングのみ対応。Thumbモードでは動作しません。
 * ISRでのAPI利用に関して
     * TinyThreadsが提供するAPIのうち、ISR(IRQハンドラ)内で使用が許可されているのは`sem_post()`のみです。
     * 他の関数をISR内で使用した場合、動作は未定義です。
