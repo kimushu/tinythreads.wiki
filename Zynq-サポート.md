@@ -14,6 +14,7 @@ TinyThreadsはXilinx Zynq-7000シリーズに搭載されているARM Cortex-A9�
 1. Application ProjectまたはBoard Support Packageプロジェクトの作成時に、OS platformの一覧から「tinythreads」を選んで下さい。
 ![](images/zynq_app_proj.png) ![](images/zynq_bsp_proj.png)
 1. プロジェクト作成後、必要に応じて、BSP Settingsのtinythreadsグループにある設定を変更してください。
+![](images/zynq_bspsetting.png)
 
 # 設定項目
 |グループ|名前|説明|
@@ -37,8 +38,6 @@ TinyThreadsはXilinx Zynq-7000シリーズに搭載されているARM Cortex-A9�
 |scheduling|priority\_min|優先度の最小値(最も優先度が高い)を指定します。有効な範囲は1～255です。|
 |scheduling|priority\_default|優先度を明示的に変更しない場合の、デフォルトの優先度を指定します。有効な範囲は上記のmin～maxです。|
 |scheduling|policy\_default_fifo|デフォルトのスケジューリング方式をFIFOにします。この項目を有効にしない場合、デフォルトのスケジューリング方式はラウンドロビンになります。|
-
-![](images/zynq_bspsetting.png)
 
 # 制約
 * インストラクションモードについて
