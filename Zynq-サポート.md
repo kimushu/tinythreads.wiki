@@ -12,6 +12,7 @@ TinyThreadsはXilinx Zynq-7000シリーズに搭載されているARM Cortex-A9�
 ## 新規プロジェクトへの適用方法
 
 1. Application ProjectまたはBoard Support Packageプロジェクトの作成時に、OS platformの一覧から「tinythreads」を選んで下さい。
+![](images/zynq_app_proj.png) ![](images/zynq_bsp_proj.png)
 1. プロジェクト作成後、必要に応じて、BSP Settingsのtinythreadsグループにある設定を変更してください。
 
 # 設定項目
